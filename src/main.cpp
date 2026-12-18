@@ -22,7 +22,7 @@ void plot_actual_graphs(hexist::HeApp &app, double domain)
     auto y1 = matplot::transform(x, [](double x)
                                  { return cos(x); });
     matplot::plot(x, y, "--g")->line_width(2.0);
-    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Comparison");
+    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Comparacion");
     matplot::hold(true);
     matplot::plot(x, y1, "--r")->line_width(1.0);
 
@@ -36,7 +36,7 @@ void plot_error_graphs(hexist::HeApp &app, double domain, double *error_sine, do
     *error_sine = error_sin;
     *error_cosine = error_cos;
     matplot::plot(x, y, "-g")->line_width(2.0);
-    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Error");
+    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Errores");
     matplot::hold(true);
     matplot::plot(x1, y1, "-r")->line_width(1.0);
     matplot::axis({0.0, domain, -1.5, 1.5});
