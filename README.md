@@ -1,9 +1,3 @@
-Elija un tema y una pregunta sencilla que pueda contestar con datos. Escriba un programa en C++ que organice los datos, calcule al menos un resultado útil y genere al menos cinco gráficas distintas con Matplot++. Cada gráfica debe mostrar algo diferente de los datos. Rotule las gráficas y explique en pocas líneas qué encontró. Puede usar binarios precompilados de Matplot++ compatibles con su entorno; no tiene que compilar la biblioteca desde el código fuente. No se requieren clases ni una interfaz gráfica propia.
-
-Entrega: suba un ZIP con el código fuente, los datos que utilizó (si están en un archivo), las imágenes o capturas de las gráficas y un README breve con instrucciones para compilar y ejecutar y su conclusión. En el README, indique el nombre y el enlace de cada fuente de datos. Si usted recolectó o generó los datos, explique brevemente cómo lo hizo.
-
-Rúbrica (100 puntos): funcionamiento del programa y manejo básico de los datos, 40; cinco gráficas distintas, pertinentes y legibles con Matplot++, 30; organización del código y uso de funciones, 20; entrega e interpretación del resultado, 10.
-
 # Pregunta
 Generando valores de funciones utilizando el metodo de Runge-Kutta. La funcion que estamos tratando de predecir se llamara $f$, y la funcion que utiliza Runge-Kutta se denotara $\text{rk}_n$ donde $n$ denota que version de Runge-Kutta es. Estariamos evaluando:
 
