@@ -1,7 +1,7 @@
 # Pregunta
 Generando valores de funciones utilizando el metodo de Runge-Kutta. La funcion que estamos tratando de predecir se llamara $f$, y la funcion que utiliza Runge-Kutta se denotara $\text{rk}_n$ donde $n$ denota que version de Runge-Kutta es. Estariamos evaluando:
 
-1. Los errores entre $f$ y $\text{rk}_n$, despues de $x$ iteraciones. (Solo vamos a ver 3 diferentes)
+1. Los errores entre $f$ y $\text{rk}_n$, despues de $t$ iteraciones. (Solo vamos a ver 3 diferentes)
 2. Errores entre las versiones de $\text{rk}_n$ con diferentes valores de $\Delta t$.
 3. El mayor error en la grafica.
 # Que es Runge-Kutta
@@ -11,7 +11,7 @@ $$
 \text{rk}_{1}(t)=(t+\Delta t, f(t)+f'(t)\Delta t)
 $$
 
-La diferencia entre de Runge-Kutta es mas obvia con la segunda iteracion. La idea principal de Runge-Kutta es aproximar utilizando la derivada de puntos entre medios, porque ofrecen un camino un poco mas similar a lo que hubiesen tomado. De esta manera, podemos reducir la cantidad de muestras que utilizamos, y podemos aumentar nuestro $\Delta t$ sin problemas, que es util cuando un $\Delta t$ para cuando necesitamos pocas calculaciones para mejor rendimientos por, como ejemplo, el $\Delta t$ pertenece a el fps de un video juego:
+La diferencia entre la aproximacion linear y Runge-Kutta es mas obvia con la segunda version. La idea principal de Runge-Kutta es aproximar utilizando la derivada de puntos entre medios, porque ofrecen un camino un poco mas similar a lo que hubiesen tomado. De esta manera, podemos reducir la cantidad de muestras que utilizamos, y podemos aumentar nuestro $\Delta t$ sin problemas, que es util cuando un $\Delta t$  requiere pocas calculaciones para mejor rendimientos como el fps de un video juego:
 $$\text{rk}_{2}(t)=(t+\Delta t,f(t)+f'(t + \frac{\Delta t}{2})\Delta t)$$
 El metodo de Runge-Kutta, tambien se puede ver como cojiendo el "average" de las sumas de la derivada en varios $\Delta t$. Esto se hace mas obvio cuando vemos el proximo. El ultimo que vamos a ver es $\text{rk}_4$ que lo veo discutido mucho en espacios de simulaciones de fisica, como el metodo preferido. [El siguiente snippet esta cojido de wikipedia](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods).
 
