@@ -51,5 +51,5 @@ El `runge_kutta` puede ser corrido con argumentos.
 
 Esto nos deja generar graficas distintas! Es importante notar que:
 
-1. Menor muestras implica que va a tener mas error.
-2. Mayor dominio implica que los errores van a acumular con el tiempo
+1. Menos muestras implica que va a tener mas error.
+2. Mayor dominio implica que los errores van a acumular con el tiempo~
