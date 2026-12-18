@@ -2,8 +2,8 @@
 Generando valores de funciones utilizando el metodo de Runge-Kutta. La funcion que estamos tratando de predecir se llamara $f$, y la funcion que utiliza Runge-Kutta se denotara $\text{rk}_n$ donde $n$ denota que version de Runge-Kutta es. Estariamos evaluando:
 
 1. Los errores entre $f$ y $\text{rk}_n$, despues de $x$ iteraciones. (Solo vamos a ver 3 diferentes)
-2. Cuan rapido cada version puede generar los valores.
-3. Errores entre las versiones de $\text{rk}_n$ con diferentes valores de $\Delta t$.
+2. Errores entre las versiones de $\text{rk}_n$ con diferentes valores de $\Delta t$.
+3. El mayor error en la grafica.
 # Que es Runge-Kutta
 Es un metodo mas avanzado para aproximar linealmente, tipicamente usado en librerias de fisica para mejor aproximar calculos de cuerpos rigidos. La primera version de Runge-Kutta es una aproximacion linear estandar que verias en una clase de Calculo 1:
 
@@ -48,3 +48,8 @@ Deberia haber un ejecutable llamado `runge_kutta.exe`. Otra altenativa es usar `
 El `runge_kutta` puede ser corrido con argumentos. 
 1. Primer argumento es cuantas muestras usar en el metodo de Runge-Kutta. Por si solo, utiliza 15 muestras. Lo puedes correr como `runge_kutta 5`.
 2. Segundo argumento es el dominio maximo. Por si solo el dominio es $[0,2\pi]$, y el dominio maximo es $[0, 50\pi]$ Lo puedes correr como `runge_kutta 15 14`.
+
+Esto nos deja generar graficas distintas! Es importante notar que:
+
+1. Menor muestras implica que va a tener mas error.
+2. Mayor dominio implica que los errores van a acumular con el tiempo
