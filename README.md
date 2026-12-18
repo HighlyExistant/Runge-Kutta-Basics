@@ -6,24 +6,20 @@ Generando valores de funciones utilizando el metodo de Runge-Kutta. La funcion q
 3. Errores entre las versiones de $\text{rk}_n$ con diferentes valores de $\Delta t$.
 # Que es Runge-Kutta
 Es un metodo mas avanzado para aproximar linealmente, tipicamente usado en librerias de fisica para mejor aproximar calculos de cuerpos rigidos. La primera version de Runge-Kutta es una aproximacion linear estandar que verias en una clase de Calculo 1:
-$$
+\[
 \text{rk}_{1}(t)=(t+\Delta t, f(t)+f'(t)\Delta t)
-$$
+\]
 La diferencia entre de Runge-Kutta es mas obvia con la segunda iteracion. La idea principal de Runge-Kutta es aproximar utilizando la derivada de puntos entre medios, porque ofrecen un camino un poco mas similar a lo que hubiesen tomado. De esta manera, podemos reducir la cantidad de muestras que utilizamos, y podemos aumentar nuestro $\Delta t$ sin problemas, que es util cuando un $\Delta t$ para cuando necesitamos pocas calculaciones para mejor rendimientos por, como ejemplo, el $\Delta t$ pertenece a el fps de un video juego:
-$$
-    \text{rk}_{2}(t)=(t+\Delta t,f(t)+f'(t + \frac{\Delta t}{2})\Delta t)
-$$
+$$\text{rk}_{2}(t)=(t+\Delta t,f(t)+f'(t + \frac{\Delta t}{2})\Delta t)$$
 El metodo de Runge-Kutta, tambien se puede ver como cojiendo el "average" de las sumas de la derivada en varios $\Delta t$. Esto se hace mas obvio cuando vemos el proximo. El ultimo que vamos a ver es $\text{rk}_4$ que lo veo discutido mucho en espacios de simulaciones de fisica, como el metodo preferido. [El siguiente snippet esta cojido de wikipedia](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods).
-$$
-    \text{rk}_4(t)=(t+\Delta t,f(t)+\frac{\Delta t}{6}(k_1 + 2k_2+ 2k_3+k_4)) \\
+$$\text{rk}_4(t)=(t+\Delta t,f(t)+\frac{\Delta t}{6}(k_1 + 2k_2+ 2k_3+k_4)) \\
 \begin{matrix}
     \\
     k_1=f'(t) \\ \\
     k_2=f'(t+k_1\frac{\Delta t}{2}) \\ \\
     k_3=f'(t+k_2\frac{\Delta t}{2}) \\ \\
     k_4 = f(t+k_3\Delta t)
-\end{matrix}
-$$
+\end{matrix}$$
 Es importante notar que $f(t)$ es nuestro valor inicial, y tipicamente cuando utilizamos Runge-Kutta, es porque no sabemos realmente el valor de $f(t)$, pero si sabemos como va a cambiar con el tiempo (usualmente porque tiene una ecuacion diferencial asociado).
 # Como Compilar
 Necesitas CMake 3.24 o mayor y C++17 para compilar. Los pasos para compilar son:
