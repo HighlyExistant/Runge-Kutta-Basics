@@ -44,6 +44,14 @@ cd build
 cmake --build . --parallel
 ```
 Deberia haber un ejecutable llamado `runge_kutta.exe`. Otra altenativa es usar `./comp.bat` que compila y corre el programa. 
+## Posibles Errores
+matplotplusplus no esta presente. En este caso, deberias instalarlo con `git clone https://github.com/alandefreitas/matplotplusplus.git`. Los folders se deberian ver como
+```
+> build
+> include
+> matplotplusplus
+> src
+```
 # Como usar el programa
 El `runge_kutta` puede ser corrido con argumentos. 
 1. Primer argumento es cuantas muestras usar en el metodo de Runge-Kutta. Por si solo, utiliza 15 muestras. Lo puedes correr como `runge_kutta 5`.
