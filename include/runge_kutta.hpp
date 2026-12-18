@@ -9,6 +9,8 @@ namespace hexist
         RK2,
         RK4
     };
+    int method_to_int(RungeKuttaMethod method);
+    
     struct RungeKuttaInfo
     {
         RungeKuttaMethod method = RungeKuttaMethod::RK4;
@@ -16,7 +18,7 @@ namespace hexist
     };
 
     /// @brief predicts the next value of the function at some step dt. More formally predicts $f(t+dt)$
-    /// @param info provides information such as which iteration of runge-kutta to use, and the amount 
+    /// @param info provides information such as which iteration of runge-kutta to use, and the amount
     ///             of time to step through.
     /// @param f_t value of f at t, which is the function we wish to predict.
     /// @param f_prime the derivative of f.

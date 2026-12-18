@@ -1,5 +1,4 @@
 #include <hexist_app.hpp>
-#include <matplot/matplot.h>
 namespace hexist
 {
     std::pair<std::vector<double>, std::vector<double>> HeApp::generate(double initial, std::function<double(double)> derivative)

@@ -9,11 +9,12 @@ void plot_rk_graphs(hexist::HeApp &app, double domain)
     auto [x1, y1] = app.generate(1.0, [=](double value)
                                  { return -sin(value); });
     matplot::plot(x, y, "o-g")->line_width(2.0);
+    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())));
     matplot::hold(true);
     matplot::plot(x1, y1, "o-r")->line_width(1.0);
     matplot::axis({0.0, domain, -1.5, 1.5});
 }
-void plot_actual_graphs(double domain)
+void plot_actual_graphs(hexist::HeApp &app, double domain)
 {
     auto x = matplot::linspace(0, domain);
     auto y = matplot::transform(x, [](double x)
@@ -21,6 +22,7 @@ void plot_actual_graphs(double domain)
     auto y1 = matplot::transform(x, [](double x)
                                  { return cos(x); });
     matplot::plot(x, y, "--g")->line_width(2.0);
+    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Comparison");
     matplot::hold(true);
     matplot::plot(x, y1, "--r")->line_width(1.0);
 
@@ -34,6 +36,7 @@ void plot_error_graphs(hexist::HeApp &app, double domain, double *error_sine, do
     *error_sine = error_sin;
     *error_cosine = error_cos;
     matplot::plot(x, y, "-g")->line_width(2.0);
+    matplot::sgtitle("Runge-Kutta " + matplot::num2str(hexist::method_to_int(app.rk_method())) + " Error");
     matplot::hold(true);
     matplot::plot(x1, y1, "-r")->line_width(1.0);
     matplot::axis({0.0, domain, -1.5, 1.5});
@@ -84,7 +87,7 @@ int main(int argc, char *argv[])
         matplot::show();
 
         // Plot the standard library cosine and sine in the range of [0, 2pi] for comparison
-        plot_actual_graphs(domain);
+        plot_actual_graphs(app, domain);
         std::cout << "Graficas de seno y coseno" << '\n';
         matplot::show();
 
@@ -107,7 +110,7 @@ int main(int argc, char *argv[])
         matplot::show();
 
         // Plot the standard library cosine and sine in the range of [0, 2pi] for comparison
-        plot_actual_graphs(domain);
+        plot_actual_graphs(app, domain);
         std::cout << "Graficas de seno y coseno" << '\n';
         matplot::show();
 
@@ -131,7 +134,7 @@ int main(int argc, char *argv[])
         matplot::show();
 
         // Plot the standard library cosine and sine in the range of [0, 2pi] for comparison
-        plot_actual_graphs(domain);
+        plot_actual_graphs(app, domain);
         std::cout << "Graficas de seno y coseno" << '\n';
         matplot::show();
 

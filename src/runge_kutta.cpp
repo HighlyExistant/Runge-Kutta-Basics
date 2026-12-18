@@ -1,7 +1,20 @@
 #include <runge_kutta.hpp>
 namespace hexist
 {
-    
+    int method_to_int(RungeKuttaMethod method)
+    {
+        switch (method)
+        {
+        case RungeKuttaMethod::RK1:
+            return 1;
+        case RungeKuttaMethod::RK2:
+            return 2;
+        case RungeKuttaMethod::RK4:
+            return 4;
+        default:
+            return 0;
+        }
+    }
     double runge_kutta(RungeKuttaInfo &info, double &t, double f_t, std::function<double(double)> f_prime) {
         double value = 0.0;
         switch (info.method)

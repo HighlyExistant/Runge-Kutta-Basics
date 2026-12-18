@@ -1,4 +1,5 @@
 #pragma once
+#include <matplot/matplot.h>
 #include <runge_kutta.hpp>
 #include <stdint.h>
 namespace hexist
@@ -11,6 +12,7 @@ namespace hexist
     public:
         HeApp() {}
         ~HeApp() {}
+        inline RungeKuttaMethod rk_method() const noexcept { return this->m_info.method; }
         inline void set_rk_method(RungeKuttaMethod method) noexcept { this->m_info.method = method; }
         inline void set_dt(double dt) noexcept { this->m_info.dt = dt; }
         inline void set_samples(uint32_t samples) noexcept { this->m_samples = samples; }
